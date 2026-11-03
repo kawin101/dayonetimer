@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+<defs>
+  <radialGradient id="bg" cx="50%" cy="42%" r="70%">
+    <stop offset="0%" stop-color="#14532F"/>
+    <stop offset="60%" stop-color="#07210F"/>
+    <stop offset="100%" stop-color="#050505"/>
+  </radialGradient>
+  <radialGradient id="fur" cx="40%" cy="30%" r="75%">
+    <stop offset="0%" stop-color="#A06A40" stop-opacity="0.9"/>
+    <stop offset="70%" stop-color="#7B4F2E" stop-opacity="0"/>
+    <stop offset="100%" stop-color="#4E3019" stop-opacity="0.6"/>
+  </radialGradient>
+</defs>
+<g transform="translate(40.95999999999998 -9.04000000000002) scale(0.92)">
+<g id="mascot">
+  <!-- feet -->
+  <ellipse cx="350" cy="905" rx="66" ry="40" fill="#F2A7A0"/>
+  <ellipse cx="674" cy="905" rx="66" ry="40" fill="#F2A7A0"/>
+  <!-- body -->
+  <circle cx="512" cy="560" r="310" fill="#7B4F2E"/>
+  <circle cx="512" cy="560" r="310" fill="url(#fur)"/>
+  <!-- belly -->
+  <ellipse cx="512" cy="760" rx="215" ry="135" fill="#C8996A"/>
+  <!-- sweatband (male gym bro) -->
+  <path d="M 232 420 Q 512 300 792 420" fill="none" stroke="#00C060" stroke-width="74" stroke-linecap="round"/>
+  <path d="M 232 420 Q 512 300 792 420" fill="none" stroke="#00E676" stroke-width="52" stroke-linecap="round"/>
+  <path d="M 300 380 Q 512 300 724 380" fill="none" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="10" stroke-linecap="round"/>
+  <!-- band tails -->
+  <path d="M 790 418 Q 860 400 900 450 Q 850 450 805 445 Z" fill="#00E676"/>
+  <path d="M 795 432 Q 850 470 860 530 Q 820 495 790 455 Z" fill="#00C060"/>
+  <!-- eyes: big and sparkly -->
+  <ellipse cx="410" cy="500" rx="38" ry="44" fill="#1A0F08"/>
+  <ellipse cx="614" cy="500" rx="38" ry="44" fill="#1A0F08"/>
+  <circle cx="423" cy="484" r="14" fill="#FFFFFF"/>
+  <circle cx="627" cy="484" r="14" fill="#FFFFFF"/>
+  <circle cx="400" cy="516" r="6" fill="#FFFFFF"/>
+  <circle cx="604" cy="516" r="6" fill="#FFFFFF"/>
+  <!-- cheeks -->
+  <ellipse cx="335" cy="585" rx="46" ry="28" fill="#FF7A8A" fill-opacity="0.6"/>
+  <ellipse cx="689" cy="585" rx="46" ry="28" fill="#FF7A8A" fill-opacity="0.6"/>
+  <!-- muzzle -->
+  <ellipse cx="512" cy="598" rx="115" ry="78" fill="#D9AA7C"/>
+  <!-- nose -->
+  <ellipse cx="512" cy="562" rx="54" ry="38" fill="#FF6F91"/>
+  <ellipse cx="497" cy="550" rx="16" ry="9" fill="#FFFFFF" fill-opacity="0.7"/>
+  <!-- happy open smile -->
+  <path d="M 472 618 Q 512 668 552 618 Z" fill="#7A2E2E"/>
+  <path d="M 488 640 Q 512 660 536 640 Q 512 650 488 640 Z" fill="#FF8A9A"/>
+  <!-- stopwatch -->
+  <rect x="494" y="672" width="36" height="34" rx="8" fill="#B0BEC5"/>
+  <rect x="474" y="656" width="76" height="24" rx="12" fill="#00E676"/>
+  <rect x="612" y="712" width="30" height="26" rx="7" fill="#B0BEC5" transform="rotate(45 627 725)"/>
+  <circle cx="512" cy="845" r="140" fill="#0A0A0A"/>
+  <circle cx="512" cy="845" r="140" fill="none" stroke="#00E676" stroke-width="22"/>
+  <circle cx="512" cy="845" r="113" fill="#F5F5F5"/>
+  <g stroke="#263238" stroke-width="10" stroke-linecap="round">
+    <line x1="512" y1="745" x2="512" y2="768"/>
+    <line x1="512" y1="945" x2="512" y2="922"/>
+  </g>
+  <path d="M 512 845 L 512 752 A 93 93 0 0 1 592 798 Z" fill="#00E676" fill-opacity="0.35"/>
+  <line x1="512" y1="845" x2="575" y2="782" stroke="#FF1744" stroke-width="12" stroke-linecap="round"/>
+  <circle cx="512" cy="845" r="15" fill="#263238"/>
+  <!-- paws hugging the watch -->
+  <ellipse cx="374" cy="850" rx="58" ry="70" fill="#F2A7A0"/>
+  <ellipse cx="650" cy="850" rx="58" ry="70" fill="#F2A7A0"/>
+  <g stroke="#C77F78" stroke-width="7" stroke-linecap="round">
+    <line x1="400" y1="812" x2="420" y2="822"/>
+    <line x1="404" y1="846" x2="426" y2="849"/>
+    <line x1="400" y1="880" x2="420" y2="876"/>
+    <line x1="624" y1="812" x2="604" y2="822"/>
+    <line x1="620" y1="846" x2="598" y2="849"/>
+    <line x1="624" y1="880" x2="604" y2="876"/>
+  </g>
+</g>
+</g></svg>
