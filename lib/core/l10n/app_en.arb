@@ -1,0 +1,204 @@
+{
+  "@@locale": "en",
+  "appTitle": "DayOneTimer",
+  "routines": "Routines",
+  "newRoutine": "New routine",
+  "editRoutine": "Edit routine",
+  "settings": "Settings",
+  "noRoutines": "No routines yet. Tap + to create one.",
+  "duplicate": "Duplicate",
+  "delete": "Delete",
+  "edit": "Edit",
+  "deleteConfirm": "Delete \"{name}\"?",
+  "@deleteConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "cancel": "Cancel",
+  "save": "Save",
+  "copySuffix": "{name} (copy)",
+  "@copySuffix": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "name": "Name",
+  "prepare": "Prepare",
+  "cooldown": "Cooldown",
+  "phasesPerRound": "Phases per round",
+  "addPhase": "Add phase",
+  "removePhase": "Remove phase {name}",
+  "@removePhase": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "phaseName": "Phase name",
+  "rounds": "Rounds",
+  "skipLastRest": "Skip rest after the last round",
+  "kindWork": "Work",
+  "kindRest": "Rest",
+  "phaseType": "Type",
+  "duration": "Duration",
+  "color": "Color",
+  "colorOption": "Color {index}",
+  "@colorOption": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
+  "off": "Off",
+  "increase": "Increase {label}",
+  "@increase": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "decrease": "Decrease {label}",
+  "@decrease": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "totalTime": "Total {time}",
+  "@totalTime": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "roundOf": "Round {current} / {total}",
+  "@roundOf": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "roundsCount": "{count} rounds",
+  "@roundsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "elapsed": "Elapsed",
+  "remaining": "Remaining",
+  "start": "Start",
+  "pause": "Pause",
+  "resume": "Resume",
+  "reset": "Reset",
+  "skipPhase": "Skip phase",
+  "previousPhase": "Previous phase",
+  "paused": "Paused",
+  "finished": "Done!",
+  "restart": "Start again",
+  "nextPhase": "Next: {name}",
+  "@nextPhase": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "secondsLeft": "{seconds} seconds left in {name}",
+  "@secondsLeft": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "voiceFinished": "Workout complete",
+  "sound": "Sound",
+  "vibration": "Vibration",
+  "voice": "Voice announcements",
+  "keepScreenOn": "Keep screen on while running",
+  "autoPause": "Pause on calls and interruptions",
+  "theme": "Theme",
+  "themeSystem": "System",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "language": "Language",
+  "alerts": "Alerts",
+  "display": "Display",
+  "errorName": "Enter a name",
+  "errorPhases": "Add at least one phase",
+  "errorPhase": "Each phase needs a name and a duration",
+  "errorRounds": "Rounds must be at least 1",
+  "stopTimerTitle": "Stop the timer?",
+  "stopTimerBody": "Your progress in this session will be lost.",
+  "stop": "Stop",
+  "keepGoing": "Keep going",
+  "notifFinished": "Routine finished",
+  "notifPhaseBody": "{routine} · tap to return",
+  "@notifPhaseBody": {
+    "placeholders": {
+      "routine": {
+        "type": "String"
+      }
+    }
+  },
+  "defaultRoutineName": "Daily stretch",
+  "defaultStretch": "Stretch",
+  "defaultRest": "Rest",
+  "defaultPhaseName": "Phase {n}",
+  "@defaultPhaseName": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "pickDuration": "Choose duration",
+  "done": "Done",
+  "startRoutine": "Start {name}",
+  "@startRoutine": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "moreActions": "More actions",
+  "unsavedTitle": "Discard changes?",
+  "discard": "Discard",
+  "voiceThree": "Three",
+  "voiceTwo": "Two",
+  "voiceOne": "One",
+  "voicePrepare": "Prepare",
+  "voiceWork": "Work",
+  "voiceRest": "Rest",
+  "voiceCooldown": "Cooldown",
+  "voiceRound": "Round {n}",
+  "voicePhaseNameSetting": "Announce phase (Prepare, Work, Rest, Cooldown)",
+  "voiceRoundNumberSetting": "Announce round number (Round 1, 2, 3…)",
+  "@voiceRound": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  }
+}
