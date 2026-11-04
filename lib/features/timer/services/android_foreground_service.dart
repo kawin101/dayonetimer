@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter_foreground_task/flutter_foreground_task.dart';
 
 import '../../../core/utils/duration_format.dart';
@@ -110,13 +111,15 @@ class TimerTaskHandler extends TaskHandler {
   Future<void> _reload() async {
     _strings = await _store.loadStrings();
     final session = await _store.load();
-    if (session?.routine != _session?.routine) {
+    if (session?.routine != _session?.routine ||
+        !mapEquals(session?.extraTime, _session?.extraTime)) {
       _engine = session == null
           ? null
           : TimerEngine.forRoutine(
               session.routine,
               prepareName: _strings.prepare,
               cooldownName: _strings.cooldown,
+              extraTime: session.extraTime,
             );
     }
     _session = session;

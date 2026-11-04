@@ -19,6 +19,9 @@ abstract class TimerSession with _$TimerSession {
     required TimerStatus status,
     required Duration anchorElapsed,
     DateTime? anchorWallTime,
+
+    /// Time added during this session, by segment index.
+    @Default(<int, Duration>{}) Map<int, Duration> extraTime,
   }) = _TimerSession;
 
   factory TimerSession.fromJson(Map<String, dynamic> json) =>

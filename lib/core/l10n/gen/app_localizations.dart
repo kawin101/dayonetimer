@@ -350,6 +350,12 @@ abstract class AppLocalizations {
   /// **'Previous phase'**
   String get previousPhase;
 
+  /// No description provided for @addSeconds.
+  ///
+  /// In en, this message translates to:
+  /// **'Add {seconds} seconds'**
+  String addSeconds(int seconds);
+
   /// No description provided for @paused.
   ///
   /// In en, this message translates to:

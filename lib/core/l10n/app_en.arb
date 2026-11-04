@@ -108,6 +108,14 @@
   "reset": "Reset",
   "skipPhase": "Skip phase",
   "previousPhase": "Previous phase",
+  "addSeconds": "Add {seconds} seconds",
+  "@addSeconds": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
   "paused": "Paused",
   "finished": "Done!",
   "restart": "Start again",

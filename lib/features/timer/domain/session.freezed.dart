@@ -16,7 +16,8 @@ T _$identity<T>(T value) => value;
 mixin _$TimerSession {
 
 /// Embedded copy so editing/deleting the routine can't corrupt a session.
- Routine get routine; TimerStatus get status; Duration get anchorElapsed; DateTime? get anchorWallTime;
+ Routine get routine; TimerStatus get status; Duration get anchorElapsed; DateTime? get anchorWallTime;/// Time added during this session, by segment index.
+ Map<int, Duration> get extraTime;
 /// Create a copy of TimerSession
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -29,16 +30,16 @@ $TimerSessionCopyWith<TimerSession> get copyWith => _$TimerSessionCopyWithImpl<T
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is TimerSession&&(identical(other.routine, routine) || other.routine == routine)&&(identical(other.status, status) || other.status == status)&&(identical(other.anchorElapsed, anchorElapsed) || other.anchorElapsed == anchorElapsed)&&(identical(other.anchorWallTime, anchorWallTime) || other.anchorWallTime == anchorWallTime));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is TimerSession&&(identical(other.routine, routine) || other.routine == routine)&&(identical(other.status, status) || other.status == status)&&(identical(other.anchorElapsed, anchorElapsed) || other.anchorElapsed == anchorElapsed)&&(identical(other.anchorWallTime, anchorWallTime) || other.anchorWallTime == anchorWallTime)&&const DeepCollectionEquality().equals(other.extraTime, extraTime));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,routine,status,anchorElapsed,anchorWallTime);
+int get hashCode => Object.hash(runtimeType,routine,status,anchorElapsed,anchorWallTime,const DeepCollectionEquality().hash(extraTime));
 
 @override
 String toString() {
-  return 'TimerSession(routine: $routine, status: $status, anchorElapsed: $anchorElapsed, anchorWallTime: $anchorWallTime)';
+  return 'TimerSession(routine: $routine, status: $status, anchorElapsed: $anchorElapsed, anchorWallTime: $anchorWallTime, extraTime: $extraTime)';
 }
 
 
@@ -49,7 +50,7 @@ abstract mixin class $TimerSessionCopyWith<$Res>  {
   factory $TimerSessionCopyWith(TimerSession value, $Res Function(TimerSession) _then) = _$TimerSessionCopyWithImpl;
 @useResult
 $Res call({
- Routine routine, TimerStatus status, Duration anchorElapsed, DateTime? anchorWallTime
+ Routine routine, TimerStatus status, Duration anchorElapsed, DateTime? anchorWallTime, Map<int, Duration> extraTime
 });
 
 
@@ -66,13 +67,14 @@ class _$TimerSessionCopyWithImpl<$Res>
 
 /// Create a copy of TimerSession
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? routine = null,Object? status = null,Object? anchorElapsed = null,Object? anchorWallTime = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? routine = null,Object? status = null,Object? anchorElapsed = null,Object? anchorWallTime = freezed,Object? extraTime = null,}) {
   return _then(_self.copyWith(
 routine: null == routine ? _self.routine : routine // ignore: cast_nullable_to_non_nullable
 as Routine,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as TimerStatus,anchorElapsed: null == anchorElapsed ? _self.anchorElapsed : anchorElapsed // ignore: cast_nullable_to_non_nullable
 as Duration,anchorWallTime: freezed == anchorWallTime ? _self.anchorWallTime : anchorWallTime // ignore: cast_nullable_to_non_nullable
-as DateTime?,
+as DateTime?,extraTime: null == extraTime ? _self.extraTime : extraTime // ignore: cast_nullable_to_non_nullable
+as Map<int, Duration>,
   ));
 }
 /// Create a copy of TimerSession
@@ -166,10 +168,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( Routine routine,  TimerStatus status,  Duration anchorElapsed,  DateTime? anchorWallTime)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( Routine routine,  TimerStatus status,  Duration anchorElapsed,  DateTime? anchorWallTime,  Map<int, Duration> extraTime)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _TimerSession() when $default != null:
-return $default(_that.routine,_that.status,_that.anchorElapsed,_that.anchorWallTime);case _:
+return $default(_that.routine,_that.status,_that.anchorElapsed,_that.anchorWallTime,_that.extraTime);case _:
   return orElse();
 
 }
@@ -187,10 +189,10 @@ return $default(_that.routine,_that.status,_that.anchorElapsed,_that.anchorWallT
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( Routine routine,  TimerStatus status,  Duration anchorElapsed,  DateTime? anchorWallTime)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( Routine routine,  TimerStatus status,  Duration anchorElapsed,  DateTime? anchorWallTime,  Map<int, Duration> extraTime)  $default,) {final _that = this;
 switch (_that) {
 case _TimerSession():
-return $default(_that.routine,_that.status,_that.anchorElapsed,_that.anchorWallTime);case _:
+return $default(_that.routine,_that.status,_that.anchorElapsed,_that.anchorWallTime,_that.extraTime);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -207,10 +209,10 @@ return $default(_that.routine,_that.status,_that.anchorElapsed,_that.anchorWallT
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( Routine routine,  TimerStatus status,  Duration anchorElapsed,  DateTime? anchorWallTime)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( Routine routine,  TimerStatus status,  Duration anchorElapsed,  DateTime? anchorWallTime,  Map<int, Duration> extraTime)?  $default,) {final _that = this;
 switch (_that) {
 case _TimerSession() when $default != null:
-return $default(_that.routine,_that.status,_that.anchorElapsed,_that.anchorWallTime);case _:
+return $default(_that.routine,_that.status,_that.anchorElapsed,_that.anchorWallTime,_that.extraTime);case _:
   return null;
 
 }
@@ -222,7 +224,7 @@ return $default(_that.routine,_that.status,_that.anchorElapsed,_that.anchorWallT
 @JsonSerializable()
 
 class _TimerSession implements TimerSession {
-  const _TimerSession({required this.routine, required this.status, required this.anchorElapsed, this.anchorWallTime});
+  const _TimerSession({required this.routine, required this.status, required this.anchorElapsed, this.anchorWallTime, final  Map<int, Duration> extraTime = const <int, Duration>{}}): _extraTime = extraTime;
   factory _TimerSession.fromJson(Map<String, dynamic> json) => _$TimerSessionFromJson(json);
 
 /// Embedded copy so editing/deleting the routine can't corrupt a session.
@@ -230,6 +232,15 @@ class _TimerSession implements TimerSession {
 @override final  TimerStatus status;
 @override final  Duration anchorElapsed;
 @override final  DateTime? anchorWallTime;
+/// Time added during this session, by segment index.
+ final  Map<int, Duration> _extraTime;
+/// Time added during this session, by segment index.
+@override@JsonKey() Map<int, Duration> get extraTime {
+  if (_extraTime is EqualUnmodifiableMapView) return _extraTime;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableMapView(_extraTime);
+}
+
 
 /// Create a copy of TimerSession
 /// with the given fields replaced by the non-null parameter values.
@@ -244,16 +255,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _TimerSession&&(identical(other.routine, routine) || other.routine == routine)&&(identical(other.status, status) || other.status == status)&&(identical(other.anchorElapsed, anchorElapsed) || other.anchorElapsed == anchorElapsed)&&(identical(other.anchorWallTime, anchorWallTime) || other.anchorWallTime == anchorWallTime));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _TimerSession&&(identical(other.routine, routine) || other.routine == routine)&&(identical(other.status, status) || other.status == status)&&(identical(other.anchorElapsed, anchorElapsed) || other.anchorElapsed == anchorElapsed)&&(identical(other.anchorWallTime, anchorWallTime) || other.anchorWallTime == anchorWallTime)&&const DeepCollectionEquality().equals(other._extraTime, _extraTime));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,routine,status,anchorElapsed,anchorWallTime);
+int get hashCode => Object.hash(runtimeType,routine,status,anchorElapsed,anchorWallTime,const DeepCollectionEquality().hash(_extraTime));
 
 @override
 String toString() {
-  return 'TimerSession(routine: $routine, status: $status, anchorElapsed: $anchorElapsed, anchorWallTime: $anchorWallTime)';
+  return 'TimerSession(routine: $routine, status: $status, anchorElapsed: $anchorElapsed, anchorWallTime: $anchorWallTime, extraTime: $extraTime)';
 }
 
 
@@ -264,7 +275,7 @@ abstract mixin class _$TimerSessionCopyWith<$Res> implements $TimerSessionCopyWi
   factory _$TimerSessionCopyWith(_TimerSession value, $Res Function(_TimerSession) _then) = __$TimerSessionCopyWithImpl;
 @override @useResult
 $Res call({
- Routine routine, TimerStatus status, Duration anchorElapsed, DateTime? anchorWallTime
+ Routine routine, TimerStatus status, Duration anchorElapsed, DateTime? anchorWallTime, Map<int, Duration> extraTime
 });
 
 
@@ -281,13 +292,14 @@ class __$TimerSessionCopyWithImpl<$Res>
 
 /// Create a copy of TimerSession
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? routine = null,Object? status = null,Object? anchorElapsed = null,Object? anchorWallTime = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? routine = null,Object? status = null,Object? anchorElapsed = null,Object? anchorWallTime = freezed,Object? extraTime = null,}) {
   return _then(_TimerSession(
 routine: null == routine ? _self.routine : routine // ignore: cast_nullable_to_non_nullable
 as Routine,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as TimerStatus,anchorElapsed: null == anchorElapsed ? _self.anchorElapsed : anchorElapsed // ignore: cast_nullable_to_non_nullable
 as Duration,anchorWallTime: freezed == anchorWallTime ? _self.anchorWallTime : anchorWallTime // ignore: cast_nullable_to_non_nullable
-as DateTime?,
+as DateTime?,extraTime: null == extraTime ? _self._extraTime : extraTime // ignore: cast_nullable_to_non_nullable
+as Map<int, Duration>,
   ));
 }
 

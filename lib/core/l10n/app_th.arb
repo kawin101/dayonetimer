@@ -42,6 +42,7 @@
   "reset": "เริ่มใหม่",
   "skipPhase": "ข้ามช่วง",
   "previousPhase": "ช่วงก่อนหน้า",
+  "addSeconds": "เพิ่ม {seconds} วินาที",
   "paused": "หยุดชั่วคราว",
   "finished": "เสร็จแล้ว!",
   "restart": "เริ่มอีกครั้ง",

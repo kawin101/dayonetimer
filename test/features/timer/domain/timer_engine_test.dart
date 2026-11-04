@@ -349,6 +349,79 @@ void main() {
     });
   });
 
+  group('addTime', () {
+    final routine = stretchRoutine(rounds: 2);
+    final t0 = DateTime.utc(2026);
+
+    TimerEngine engineFor(TimerSession s) =>
+        TimerEngine.forRoutine(routine, extraTime: s.extraTime);
+
+    test('lengthens only the current segment and keeps elapsed', () {
+      final engine = TimerEngine.forRoutine(routine);
+      final s0 = engine.start(engine.initial(routine), t0);
+      final now = t0.add(s(15));
+      final added = engine.addTime(s0, now);
+      final longer = engineFor(added);
+
+      final before = engine.snapshot(s0, now);
+      final after = longer.snapshot(added, now);
+      expect(after.elapsed, before.elapsed);
+      expect(after.segment!.index, before.segment!.index);
+      expect(after.segmentRemaining, before.segmentRemaining + s(20));
+      expect(after.total, before.total + s(20));
+      expect(added.status, TimerStatus.running);
+      expect(longer.timeline.segments[3].duration, s(20));
+    });
+
+    test('adds up, and survives a JSON round trip', () {
+      final engine = TimerEngine.forRoutine(routine);
+      final paused = engine.pause(
+        engine.start(engine.initial(routine), t0),
+        t0.add(s(1)),
+      );
+      final twice = engine.addTime(engine.addTime(paused, t0), t0);
+      expect(twice.status, TimerStatus.paused);
+      expect(twice.extraTime, {0: s(40)});
+
+      final restored = TimerSession.fromJson(
+        jsonDecode(jsonEncode(twice.toJson())) as Map<String, dynamic>,
+      );
+      expect(restored, twice);
+    });
+
+    test('moves cues to the new end of the segment', () {
+      final engine = TimerEngine.forRoutine(routine);
+      final s0 = engine.start(engine.initial(routine), t0);
+      final longer = engineFor(engine.addTime(s0, t0.add(s(9))));
+      expect(longer.cuesBetween(s(9), s(10)), isEmpty);
+      expect(longer.cuesBetween(s(29), s(30)).last, isA<PhaseStarted>());
+    });
+
+    test('ignored when idle or finished', () {
+      final engine = TimerEngine.forRoutine(routine);
+      final idle = engine.initial(routine);
+      expect(engine.addTime(idle, t0), idle);
+
+      final running = engine.start(idle, t0);
+      final late = t0.add(engine.timeline.total + s(1));
+      final finished = engine.addTime(running, late);
+      expect(finished.status, TimerStatus.finished);
+      expect(finished.extraTime, isEmpty);
+    });
+
+    test('reset and restarting after the finish drop added time', () {
+      final engine = TimerEngine.forRoutine(routine);
+      final added = engine.addTime(
+        engine.start(engine.initial(routine), t0),
+        t0,
+      );
+      expect(engine.reset(added).extraTime, isEmpty);
+
+      final finished = added.copyWith(status: TimerStatus.finished);
+      expect(engine.start(finished, t0).extraTime, isEmpty);
+    });
+  });
+
   group('cues', () {
     final engine = TimerEngine.forRoutine(stretchRoutine(rounds: 2));
     // prepare 0-10, stretch 10-30, rest 30-40, stretch 40-60 (end)

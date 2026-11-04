@@ -153,6 +153,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get previousPhase => 'Previous phase';
 
   @override
+  String addSeconds(int seconds) {
+    return 'Add $seconds seconds';
+  }
+
+  @override
   String get paused => 'Paused';
 
   @override

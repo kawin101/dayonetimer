@@ -62,6 +62,7 @@ class Timeline {
     Routine routine, {
     String prepareName = 'Prepare',
     String cooldownName = 'Cooldown',
+    Map<int, Duration> extraTime = const {},
   }) {
     final segments = <Segment>[];
     var offset = Duration.zero;
@@ -76,6 +77,7 @@ class Timeline {
       bool firstWorkInRound = false,
     }) {
       if (duration <= Duration.zero) return;
+      duration += extraTime[segments.length] ?? Duration.zero;
       segments.add(
         Segment(
           index: segments.length,

@@ -5,6 +5,7 @@ import 'package:dayonetimer/features/routines/application/routines_providers.dar
 import 'package:dayonetimer/features/routines/domain/routine.dart';
 import 'package:dayonetimer/features/settings/application/settings_controller.dart';
 import 'package:dayonetimer/features/timer/application/timer_controller.dart';
+import 'package:dayonetimer/features/timer/domain/session.dart';
 import 'package:dayonetimer/features/timer/presentation/timer_screen.dart';
 import 'package:drift/drift.dart' show driftRuntimeOptions;
 import 'package:drift/native.dart';
@@ -71,6 +72,45 @@ void main() {
     expect(find.byType(TimerScreen), findsNothing);
     expect(find.text('รูทีน'), findsOneWidget); // routine list title
     expect(container.read(timerControllerProvider).session, isNull);
+
+    await db.close();
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('+20 sits right of skip and lengthens the current phase', (
+    tester,
+  ) async {
+    final (container, _, db) = await setUpApp();
+    await tester.pumpWidget(
+      UncontrolledProviderScope(container: container, child: const DayOneApp()),
+    );
+    await tester.pump(const Duration(milliseconds: 200));
+
+    final add = find.text('+20');
+    expect(
+      tester.getCenter(add).dx,
+      greaterThan(tester.getCenter(find.byIcon(Icons.skip_next)).dx),
+    );
+
+    final before = container.read(timerControllerProvider).snapshot!;
+    await tester.tap(add);
+    await tester.pump(const Duration(milliseconds: 200));
+
+    final after = container.read(timerControllerProvider).snapshot!;
+    expect(after.status, TimerStatus.running);
+    expect(after.total, before.total + const Duration(seconds: 20));
+    expect(
+      after.segmentRemaining,
+      before.segmentRemaining + const Duration(seconds: 20),
+    );
+    expect(tester.takeException(), isNull);
+
+    // Stop first: closing the database under a running timer never returns.
+    await tester.tap(find.byIcon(Icons.close));
+    await tester.pump(const Duration(milliseconds: 500)); // dialog opens
+    await tester.tap(find.widgetWithText(FilledButton, 'หยุด'));
+    await tester.pump(const Duration(milliseconds: 500));
+    await tester.pump(const Duration(milliseconds: 500));
 
     await db.close();
     await tester.pumpWidget(const SizedBox());

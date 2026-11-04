@@ -9,27 +9,37 @@ import 'timer_snapshot.dart';
 ///
 /// Every command is `(session, now) -> session`.
 class TimerEngine {
-  TimerEngine(this.timeline);
+  TimerEngine(this.timeline, {this.extraTime = const {}});
 
   factory TimerEngine.forRoutine(
     Routine routine, {
     String prepareName = 'Prepare',
     String cooldownName = 'Cooldown',
+    Map<int, Duration> extraTime = const {},
   }) => TimerEngine(
     Timeline.fromRoutine(
       routine,
       prepareName: prepareName,
       cooldownName: cooldownName,
+      extraTime: extraTime,
     ),
+    extraTime: extraTime,
   );
 
   final Timeline timeline;
+
+  /// The [TimerSession.extraTime] that [timeline] was built with. A session
+  /// with a different value needs a new engine.
+  final Map<int, Duration> extraTime;
 
   /// Going "previous" within this much of a segment's start jumps to the
   /// previous segment; later than that it restarts the current one.
   static const restartThreshold = Duration(seconds: 2);
 
   static const countdownBeeps = 3;
+
+  /// How much one [addTime] lengthens the current segment.
+  static const addTimeStep = Duration(seconds: 20);
 
   // ---------------------------------------------------------------- queries
 
@@ -89,6 +99,7 @@ class TimerEngine {
           status: TimerStatus.running,
           anchorElapsed: Duration.zero,
           anchorWallTime: now,
+          extraTime: const {},
         );
       case TimerStatus.idle:
       case TimerStatus.paused:
@@ -141,6 +152,20 @@ class TimerEngine {
         ? current.start
         : segs[i - 1].start;
     return _seek(s, target, now);
+  }
+
+  /// Lengthens the current segment by [addTimeStep], keeping running/paused
+  /// state. Does nothing before the start or after the finish.
+  TimerSession addTime(TimerSession s, DateTime now) {
+    final settled = settle(s, now);
+    if (settled.status != TimerStatus.running &&
+        settled.status != TimerStatus.paused) {
+      return settled;
+    }
+    final i = timeline.indexAt(elapsed(s, now));
+    if (i >= timeline.segments.length) return s;
+    final extra = s.extraTime[i] ?? Duration.zero;
+    return s.copyWith(extraTime: {...s.extraTime, i: extra + addTimeStep});
   }
 
   /// Converts a running session that has passed the end into a finished one.

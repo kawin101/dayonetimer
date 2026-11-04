@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:audio_session/audio_session.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
@@ -172,7 +173,7 @@ class TimerController extends Notifier<TimerViewState> {
       unawaited(_saveBackgroundStrings());
       final session = state.session;
       if (session != null) {
-        _engine = _buildEngine(session.routine);
+        _buildEngine(session.routine, extraTime: session.extraTime);
         _emit(session);
       }
     }
@@ -256,6 +257,8 @@ class TimerController extends Notifier<TimerViewState> {
 
   void reset() => _command((e, s, now) => e.reset(s));
 
+  void addTime() => _command((e, s, now) => e.addTime(s, now));
+
   /// Leaves the timer screen: discards the session.
   Future<void> close() async {
     _ticker?.cancel();
@@ -288,19 +291,23 @@ class TimerController extends Notifier<TimerViewState> {
 
   // --------------------------------------------------------------- internals
 
-  TimerEngine _buildEngine(Routine routine) {
+  TimerEngine _buildEngine(
+    Routine routine, {
+    Map<int, Duration> extraTime = const {},
+  }) {
     final l = _l10n;
     return _engine = TimerEngine.forRoutine(
       routine,
       prepareName: l.prepare,
       cooldownName: l.cooldown,
+      extraTime: extraTime,
     );
   }
 
   /// Take over a session that changed elsewhere (restore, service button).
   void _adopt(TimerSession session) {
     if (_engine == null || state.session?.routine != session.routine) {
-      _buildEngine(session.routine);
+      _buildEngine(session.routine, extraTime: session.extraTime);
     }
     _setLocal(session);
     unawaited(_sync(session));
@@ -321,6 +328,9 @@ class TimerController extends Notifier<TimerViewState> {
   }
 
   void _setLocal(TimerSession session) {
+    if (!mapEquals(_engine!.extraTime, session.extraTime)) {
+      _buildEngine(session.routine, extraTime: session.extraTime);
+    }
     final now = _clock.now();
     _lastElapsed = _engine!.elapsed(session, now);
     _lastTickAt = now;
