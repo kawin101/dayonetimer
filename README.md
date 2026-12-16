@@ -1,81 +1,102 @@
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/routines.png" alt="Routine list with three saved routines" width="300"><br><b>Routines</b></td>
+    <td align="center"><img src="docs/screenshots/new-routine.png" alt="New routine screen with name, prepare time and phases" width="300"><br><b>New routine</b></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/phases-and-rounds.png" alt="Routine editor with phases, rounds and cooldown" width="300"><br><b>Phases and rounds</b></td>
+    <td align="center"><img src="docs/screenshots/settings.png" alt="Settings for alerts, display, theme and language" width="300"><br><b>Settings</b></td>
+  </tr>
+</table>
+
 # DayOneTimer
 
-แอปจับเวลาแบบ interval (ยืดเหยียด / ออกกำลังกาย) สำหรับ Android และ iOS ทุกอย่างทำงานและเก็บข้อมูลบนเครื่อง ไม่มี backend
+DayOneTimer is an interval timer for stretching and workouts, on Android and iOS. Everything runs and is saved on your device. There is no backend.
 
-## เริ่มต้น
+## Features
+
+- Create your own routines with work and rest phases, rounds, prepare time and cooldown.
+- Give each phase its own name, length and color.
+- Get alerts by sound, vibration and voice.
+- Keep the timer going when the screen is locked or you switch apps.
+- Choose a light or dark theme, and Thai or English.
+
+## Getting started
+
+You need Flutter 3.35.x (Dart 3.9). The packages are pinned to work with this version.
 
 ```bash
 flutter pub get
-dart run build_runner build --delete-conflicting-outputs   # freezed / json / drift
-flutter gen-l10n                                            # ข้อความไทย/อังกฤษ
+dart run build_runner build --delete-conflicting-outputs   # generate freezed / json / drift code
+flutter gen-l10n                                            # generate Thai and English text
 flutter test
 flutter run
 ```
 
-ใช้ Flutter 3.35.x (Dart 3.9) แพ็กเกจถูก pin ให้เข้ากับเวอร์ชันนี้
+### Minimum OS versions
 
-## โครงสร้าง
+- **Android 7.0 (API 24).** Flutter 3.35, `flutter_tts` 4.x and `audio_session` 0.2.x all need API 24. Going lower means using an older Flutter version.
+- **iOS 13.0**
+
+## Project structure
 
 ```
 lib/
   app/                 MaterialApp, go_router, theme
-  core/                clock (monotonic/fake), drift database, l10n, format
+  core/                clock (monotonic/fake), drift database, l10n, formatting
   features/
     timer/
-      domain/          TimerEngine, Timeline, TimerSession, Cue  ← Dart ล้วน ไม่มี Flutter
-      data/            SessionStore (เก็บ session ที่กำลังรันไว้ใน SharedPreferences)
+      domain/          TimerEngine, Timeline, TimerSession, Cue (pure Dart, no Flutter)
+      data/            SessionStore (saves the running session in SharedPreferences)
       services/        AlertService, AndroidForegroundService, IosNotificationScheduler
       application/     TimerController (Riverpod)
-      presentation/    TimerScreen + widgets
-    routines/          Routine model, Drift repository, list/editor screens
+      presentation/    TimerScreen and widgets
+    routines/          Routine model, Drift repository, list and editor screens
     settings/          AppSettings, repository, controller, screen
 ```
 
-## หลักการจับเวลา
+## How the timer works
 
-- `TimerSession` เก็บแค่ `status`, `anchorElapsed`, `anchorWallTime`
-  เวลาที่ผ่านไป = `anchorElapsed + (now − anchorWallTime)` ระหว่างกำลังรัน
-- ทุกคำสั่ง (start/pause/skip/previous/reset) เป็นฟังก์ชันบริสุทธิ์ `(session, now) → session`
-- Ticker ทุก 100ms มีไว้แค่สั่งคำนวณใหม่ จำนวน tick ไม่มีผลกับเวลา จึงไม่ drift
-- เสียงเตือนคำนวณจาก `cuesBetween(from, to]` ถ้าห่างจาก tick ก่อนหน้านานเกิน 1.5s (เช่นแอปถูกพักไว้)
-  จะเล่นแค่ cue ล่าสุด ไม่ปล่อยเสียงบี๊บค้างออกมาพร้อมกัน
-- session ถูกบันทึกทุกครั้งที่มีคำสั่ง เปิดแอปใหม่หลังถูก kill ก็คำนวณต่อจาก timestamp ได้ทันที
+- **Time comes from timestamps, not from counting ticks.** `TimerSession` stores only `status`, `anchorElapsed` and `anchorWallTime`. While running, elapsed time = `anchorElapsed + (now − anchorWallTime)`.
+- **The timer does not drift.** A ticker runs every 100 ms, but it only asks for a new calculation. Late or missed ticks do not change the time.
+- **Commands are pure functions.** Start, pause, skip, previous and reset all work as `(session, now) → session`.
+- **Old beeps do not pile up.** Alerts come from `cuesBetween(from, to]`. If more than 1.5 seconds have passed since the last tick (for example, the app was suspended), only the latest alert plays.
+- **The timer survives a restart.** The session is saved after every command, so the app can work out the correct time when it is opened again.
 
-## Android กับ iOS: ข้อจำกัดเรื่อง background และวิธีรับมือ
+## Background behavior on Android and iOS
 
-| เรื่อง | Android | iOS |
+| Situation | Android | iOS |
 |---|---|---|
-| ล็อกจอ / สลับแอป | Foreground service (`specialUse`) + partial wakelock ทำให้ process ยังทำงาน เสียงบี๊บ/เสียงพูดดังตามเวลาปกติ | ใช้ background mode `audio` และเล่นไฟล์เสียงเงียบวนไว้ระหว่างจับเวลา ทำให้แอปไม่ถูกพัก |
-| Notification | แจ้งเตือนค้างไว้ แสดงช่วง · วินาทีที่เหลือ · รอบ พร้อมปุ่ม Pause/Resume และ Skip ส่วนนี้ isolate ของ service คำนวณเองจาก session ที่บันทึกไว้ จึงยังนับต่อได้แม้ UI ตายไป | ตอนแอปเข้า background จะตั้ง local notification ไว้ทุกครั้งที่เปลี่ยนช่วง (สูงสุด 60 รายการ เพราะ iOS ให้ค้างได้ 64) และยกเลิกทั้งหมดเมื่อกลับเข้าแอป |
-| ปัดแอปทิ้งจาก recents | service ยังทำงานและ notification ยังนับต่อ แต่ไม่มีเสียงบี๊บ (เสียงอยู่ใน UI isolate) เปิดแอปใหม่ก็ sync ต่อได้ | iOS ปิด process ทันที ที่เหลือมีแค่ notification ที่ตั้งเวลาไว้ เปิดแอปใหม่ก็ sync ต่อ |
-| Notification ทำได้แค่ไหน | — | เล่นเสียงได้ 1 ครั้งต่อการเปลี่ยนช่วง ไม่มีบี๊บ 3-2-1 และไม่มีเสียงพูด ตอนอยู่ background จะงดเสียงชิมในแอปเพื่อไม่ให้ดังซ้อนกับ notification |
-| สายเข้า / ถูกขัดจังหวะ | หยุดชั่วคราวอัตโนมัติได้เฉพาะตอนที่แอปถือ audio focus อยู่ (ระหว่างเล่นเสียงเตือน) **ข้อจำกัด:** ถ้าจะจับสายเข้าได้ทุกครั้งต้องใช้ `READ_PHONE_STATE` + native code ซึ่งยังไม่ได้ทำ | audio session เปิดอยู่ตลอด จึงได้รับ interruption ทุกครั้งและหยุดชั่วคราวให้ (ไม่เล่นต่อเอง) |
-| เพลงจากแอปอื่น | ขอ focus แบบ transient-may-duck เฉพาะช่วงที่มีเสียงเตือน เพลงจะเบาลงชั่วครู่แล้วกลับมาดังเหมือนเดิม | `mixWithOthers` ตลอด และสลับเป็น `duckOthers` เฉพาะตอนพูด |
-| นาฬิกา | `MonotonicClock` จะ resync กับเวลาจริงทุกครั้งที่แอปกลับมา foreground (เพราะ monotonic clock อาจหยุดเดินตอนเครื่อง sleep) | เหมือนกัน |
+| Screen locked or app switched | A foreground service (`specialUse`) and a partial wakelock keep the app running. Beeps and voice play on time. | The app uses the `audio` background mode and loops a silent sound while the timer runs, so iOS does not suspend it. |
+| Notifications | An ongoing notification shows the phase, seconds left and round, with Pause/Resume and Skip buttons. The service calculates these from the saved session, so it keeps counting even if the UI is closed. | When the app goes to the background, it schedules one notification per phase change (up to 60, because iOS allows 64). They are all canceled when you return to the app. |
+| App swiped away from recents | The service and notification keep counting, but there are no beeps because sound runs in the UI isolate. Opening the app syncs it again. | iOS stops the app right away. Only the scheduled notifications remain. Opening the app syncs it again. |
+| Notification limits | — | One sound per phase change, with no 3-2-1 beeps and no voice. The in-app chime is muted in the background so the two sounds do not overlap. |
+| Phone calls and interruptions | Auto-pause works only while the app holds audio focus, which is while an alert is playing. **Known limit:** catching every call needs `READ_PHONE_STATE` and native code, which is not done yet. | The audio session is always active, so every interruption pauses the timer. It does not resume by itself. |
+| Music from other apps | Music gets quieter during an alert, then returns to normal. | Music keeps playing and gets quieter only during voice announcements. |
+| Clock | `MonotonicClock` syncs with the real time whenever the app returns to the foreground, because the monotonic clock may stop while the device sleeps. | Same as Android. |
 
-**รีวิวบน store:**
-- Google Play ต้องการคำอธิบายสำหรับ FGS ประเภท `specialUse` (ใส่ไว้ใน manifest แล้ว)
-- Apple อาจถามถึง background audio ให้ตอบว่าเสียงเตือนจับเวลาคือฟังก์ชันหลักของแอป
+### Store review notes
 
-## Min SDK
+- **Google Play** asks for a reason to use the `specialUse` foreground service. It is already in the manifest.
+- **Apple** may ask why the app uses background audio. Explain that timer sounds are the main function of the app.
 
-- **Android minSdk = 24** Flutter 3.35 กำหนดขั้นต่ำไว้ที่ 24 และ `flutter_tts` 4.x กับ `audio_session` 0.2.x ก็ต้องการ 24 เช่นกัน จึงลงไปถึง 21 ไม่ได้ถ้าไม่ลดเวอร์ชัน Flutter
-- **iOS 13.0**
+## Manual tests on a real device
 
-## ทดสอบบนเครื่องจริง (ทำเองด้วยมือ)
+1. **Lock the screen during a routine.** You should still hear the 3-2-1 beeps, phase change sounds and voice. On Android, the notification should keep counting down.
+2. **Use another app for 1 minute, then return.** The time should match a separate stopwatch, and old beeps should not play all at once.
+3. **Kill the app while the timer runs, then open it.** The timer screen should show the correct time. If the routine has already ended, the app should show the routine list.
+4. **Kill the app while paused, then open it.** It should still be paused at the same second.
+5. **Receive a phone call with auto-pause on.** iOS should pause. For Android, see the known limit in the table above.
+6. **Play Spotify or YouTube Music while the timer runs.** Music should keep playing and get quieter only during alerts or voice.
+7. **Tap Pause or Skip on the Android notification.** The app should show the same state when you open it.
+8. **Turn on TalkBack or VoiceOver.** Each new phase name should be read aloud, and every button should have a label.
+9. **Press Start for the first time on Android 13 or later.** The app should ask for notification permission.
 
-1. **ล็อกจอระหว่างรูทีน:** Android ต้องยังได้ยินบี๊บ 3-2-1, เสียงเปลี่ยนช่วง และเสียงพูด notification ต้องนับลง ส่วน iOS ต้องได้ยินเสียงเหมือนกัน
-2. **สลับไปแอปอื่น 1 นาทีแล้วกลับมา:** เวลาบนจอต้องตรงกับนาฬิกาจับเวลาข้างนอก และไม่มีเสียงบี๊บค้างดังออกมาพร้อมกัน
-3. **Kill แอประหว่างรัน แล้วเปิดใหม่:** ต้องเปิดเข้าหน้า timer ที่เวลาถูกต้อง ถ้าเวลาเลยจบรูทีนไปแล้วต้องกลับไปหน้ารายการ
-4. **Kill ตอนหยุดชั่วคราว แล้วเปิดใหม่:** ต้องยังหยุดอยู่ที่วินาทีเดิม
-5. **สายเข้า (เปิด auto-pause ไว้):** iOS ต้องหยุดชั่วคราว ส่วน Android ดูข้อจำกัดในตารางด้านบน
-6. **เปิด Spotify/YouTube Music ระหว่างจับเวลา:** เพลงต้องเล่นต่อ เบาลงเฉพาะตอนมีเสียงเตือนหรือเสียงพูด
-7. **ปุ่ม Pause/Skip บน notification (Android):** กดแล้วแอปต้อง sync ตามเมื่อเปิดกลับมา
-8. **TalkBack / VoiceOver:** ชื่อช่วงต้องถูกอ่านเมื่อเปลี่ยนช่วง ปุ่มทุกปุ่มต้องมี label
-9. **Android 13+:** ขอสิทธิ์ notification ครั้งแรกที่กด Start
+## Sound files
 
-## ไฟล์เสียง
+The files in `assets/sounds/*.wav` are simple placeholder tones. To use your own sounds, replace them and keep the same file names.
 
-`assets/sounds/*.wav` เป็นเสียงที่สร้างขึ้นชั่วคราว (sine tone) เปลี่ยนเป็นไฟล์ของคุณเองได้โดยใช้ชื่อไฟล์เดิม
-ถ้าต้องการเสียง notification แบบกำหนดเองบน iOS ให้เพิ่มไฟล์ .caf/.wav (ยาวไม่เกิน 30 วินาที) เข้า Runner target ใน Xcode
-แล้วตั้งค่า `sound:` ใน `ios_notification_scheduler.dart`
+To use a custom notification sound on iOS:
+
+1. Add a `.caf` or `.wav` file (30 seconds or shorter) to the Runner target in Xcode.
+2. Set `sound:` in `lib/features/timer/services/ios_notification_scheduler.dart`.
