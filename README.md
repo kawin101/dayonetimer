@@ -1,11 +1,18 @@
 <table>
   <tr>
-    <td align="center"><img src="docs/screenshots/routines.png" alt="Routine list with three saved routines" width="300"><br><b>Routines</b></td>
-    <td align="center"><img src="docs/screenshots/new-routine.png" alt="New routine screen with name, prepare time and phases" width="300"><br><b>New routine</b></td>
+    <td align="center"><img src="docs/screenshots/routines.png" alt="Routine list with three saved routines" width="250"><br><b>Routines</b></td>
+    <td align="center"><img src="docs/screenshots/new-routine.png" alt="New routine screen with name, prepare time and phases" width="250"><br><b>New routine</b></td>
+    <td align="center"><img src="docs/screenshots/phases-and-rounds.png" alt="Routine editor with phases, rounds and cooldown" width="250"><br><b>Phases and rounds</b></td>
   </tr>
   <tr>
-    <td align="center"><img src="docs/screenshots/phases-and-rounds.png" alt="Routine editor with phases, rounds and cooldown" width="300"><br><b>Phases and rounds</b></td>
-    <td align="center"><img src="docs/screenshots/settings.png" alt="Settings for alerts, display, theme and language" width="300"><br><b>Settings</b></td>
+    <td align="center"><img src="docs/screenshots/settings.png" alt="Settings for alerts, display, theme and language" width="250"><br><b>Settings</b></td>
+    <td align="center"><img src="docs/screenshots/timer-prepare.png" alt="Yellow timer screen counting down the prepare time" width="250"><br><b>Prepare</b></td>
+    <td align="center"><img src="docs/screenshots/timer-work.png" alt="Green timer screen during a work phase, round 20 of 26" width="250"><br><b>Work</b></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/timer-rest.png" alt="Red timer screen during a rest phase, round 20 of 26" width="250"><br><b>Rest</b></td>
+    <td align="center"><img src="docs/screenshots/timer-cooldown.png" alt="Blue timer screen during the cooldown" width="250"><br><b>Cooldown</b></td>
+    <td align="center"><img src="docs/screenshots/timer-done.png" alt="Finished screen with a trophy and a Start again button" width="250"><br><b>Done</b></td>
   </tr>
 </table>
 
@@ -70,7 +77,7 @@ lib/
 | Screen locked or app switched | A foreground service (`specialUse`) and a partial wakelock keep the app running. Beeps and voice play on time. | The app uses the `audio` background mode and loops a silent sound while the timer runs, so iOS does not suspend it. |
 | Notifications | An ongoing notification shows the phase, seconds left and round, with Pause/Resume and Skip buttons. The service calculates these from the saved session, so it keeps counting even if the UI is closed. | When the app goes to the background, it schedules one notification per phase change (up to 60, because iOS allows 64). They are all canceled when you return to the app. |
 | App swiped away from recents | The service and notification keep counting, but there are no beeps because sound runs in the UI isolate. Opening the app syncs it again. | iOS stops the app right away. Only the scheduled notifications remain. Opening the app syncs it again. |
-| Notification limits | — | One sound per phase change, with no 3-2-1 beeps and no voice. The in-app chime is muted in the background so the two sounds do not overlap. |
+| Notification limits | None | One sound per phase change, with no 3-2-1 beeps and no voice. The in-app chime is muted in the background so the two sounds do not overlap. |
 | Phone calls and interruptions | Auto-pause works only while the app holds audio focus, which is while an alert is playing. **Known limit:** catching every call needs `READ_PHONE_STATE` and native code, which is not done yet. | The audio session is always active, so every interruption pauses the timer. It does not resume by itself. |
 | Music from other apps | Music gets quieter during an alert, then returns to normal. | Music keeps playing and gets quieter only during voice announcements. |
 | Clock | `MonotonicClock` syncs with the real time whenever the app returns to the foreground, because the monotonic clock may stop while the device sleeps. | Same as Android. |
