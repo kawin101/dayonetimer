@@ -18,6 +18,20 @@ You need a Mac with Flutter 3.35.x, Xcode, the Android SDK and the GitHub CLI (`
    gh auth login
    ```
 
+3. Set up the Android signing key. Ask the project owner for these two files, and never commit them:
+
+   - the keystore file, `dayonetimer-release.jks`
+   - `android/key.properties`, which looks like this:
+
+     ```properties
+     storeFile=/full/path/to/dayonetimer-release.jks
+     storePassword=<password>
+     keyAlias=dayonetimer
+     keyPassword=<password>
+     ```
+
+   Keep a backup of both. Every update must be signed with the same key. If the key is lost, users have to uninstall the app before they can install a new version.
+
 ## Release a new version
 
 1. Open a terminal in the project folder (the one with `pubspec.yaml`), not in `scripts`.
@@ -90,6 +104,7 @@ You need a Mac with Flutter 3.35.x, Xcode, the Android SDK and the GitHub CLI (`
 | Message | What to do |
 |---|---|
 | `not logged in to GitHub` | Run `gh auth login`. |
+| `android/key.properties is missing` | Set up the Android signing key (see "Before your first release"). |
 | `switch to the main branch first` | Run `git switch main`. |
 | `commit or stash your changes first` | Run `git status`, commit your files, then try again. |
 | `main is behind origin/main` | Run `git pull`. |

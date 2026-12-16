@@ -27,7 +27,8 @@ for arg in "$@"; do
   esac
 done
 
-# --- check git and GitHub ---
+# --- check signing, git and GitHub ---
+[ -f android/key.properties ] || fail "android/key.properties is missing, see scripts/README.md"
 gh auth status >/dev/null 2>&1 || fail "not logged in to GitHub, run: gh auth login"
 [ "$(git branch --show-current)" = main ] || fail "switch to the main branch first"
 if [ -z "$DRY_RUN" ]; then
@@ -75,8 +76,8 @@ sed -i '' "s/^version: .*/version: $VERSION/" pubspec.yaml
 # --- test and build ---
 flutter test
 flutter build apk --release
-# Current Xcode versions need iOS 15 or later. The IPA is unsigned.
-FLUTTER_XCODE_IPHONEOS_DEPLOYMENT_TARGET=15.0 flutter build ios --release --no-codesign
+# The IPA is unsigned.
+flutter build ios --release --no-codesign
 
 OUT=build/release/$VERSION
 APK=$OUT/DayOneTimer-$NAME-$BUILD.apk

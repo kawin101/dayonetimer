@@ -5,12 +5,15 @@
 #   patch        0.1.0+2 -> 0.1.1+3
 #   minor        0.1.0+2 -> 0.2.0+3
 #   major        0.1.0+2 -> 1.0.0+3
-# Optional env: NOTES="what changed"  TESTERS=a@x.com,b@y.com
+# Testers: set TESTERS=a@x.com,b@y.com in .env (see .env.example) or in the environment
+# Optional env: NOTES="what changed"
 set -e
 cd "$(dirname "$0")/.."
 
 FIREBASE_APP_ID=${FIREBASE_APP_ID:-1:549097906677:android:d0f51653a3f8636a8cc0bc}
-TESTERS=${TESTERS:-dayonekalofficial@gmail.com}
+if [ -z "$TESTERS" ] && [ -f .env ]; then TESTERS=$(sed -n 's/^TESTERS=//p' .env); fi
+[ -n "$TESTERS" ] || { echo "error: set TESTERS in .env, see .env.example" >&2; exit 1; }
+[ -f android/key.properties ] || { echo "error: android/key.properties is missing, see scripts/README.md" >&2; exit 1; }
 
 # --- bump version in pubspec.yaml ---
 CURRENT=$(sed -n 's/^version: *//p' pubspec.yaml)
