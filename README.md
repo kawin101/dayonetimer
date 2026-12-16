@@ -43,7 +43,7 @@ flutter run
 ### Minimum OS versions
 
 - **Android 7.0 (API 24).** Flutter 3.35, `flutter_tts` 4.x and `audio_session` 0.2.x all need API 24. Going lower means using an older Flutter version.
-- **iOS 13.0**
+- **iOS 15.0.** This is the lowest version that Xcode 27 supports.
 
 ## Project structure
 
@@ -107,3 +107,7 @@ To use a custom notification sound on iOS:
 
 1. Add a `.caf` or `.wav` file (30 seconds or shorter) to the Runner target in Xcode.
 2. Set `sound:` in `lib/features/timer/services/ios_notification_scheduler.dart`.
+
+## License
+
+Copyright 2026 Kawinphop Chomnikorn. Licensed under the [Apache License 2.0](LICENSE).
