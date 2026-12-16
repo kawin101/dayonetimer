@@ -44,3 +44,19 @@ app.*.map.json
 /android/app/profile
 /android/app/release
 /scripts/build/
+
+# Secrets: never commit these
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+*.p12
+*.p8
+*.pem
+*.mobileprovision
+key.properties
+google-services.json
+GoogleService-Info.plist
+*service-account*.json
+*serviceAccount*.json
